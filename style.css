@@ -1,0 +1,220 @@
+:root {
+    --bg-color: #FDF6E3; /* Warm Cream */
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --primary-color: #D64C4C; /* Soft Red */
+    --secondary-color: #E8B446; /* Gold */
+    --text-color: #4A3B32; /* Soft Brown */
+    --border-radius: 16px;
+    --box-shadow: 0 10px 30px rgba(214, 76, 76, 0.15);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Gowun Dodum', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(214, 76, 76, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(232, 180, 70, 0.1) 0%, transparent 20%);
+}
+
+.snow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="2" fill="white" opacity="0.4"/></svg>');
+    animation: snow 20s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes snow {
+    from { background-position: 0 0; }
+    to { background-position: 0 100vh; }
+}
+
+.container {
+    background: var(--card-bg);
+    padding: 3rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    width: 100%;
+    max-width: 480px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+h1 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+h1::before, h1::after {
+    content: '🧧'; /* Money bag emoji mostly red and gold */
+    font-size: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #6D5B4F;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #E0D4C3;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: #FFFCF7;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(232, 180, 70, 0.2);
+}
+
+.file-upload-area {
+    border: 2px dashed #E0D4C3;
+    border-radius: 12px;
+    padding: 2rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.file-upload-area:hover, .file-upload-area.dragover {
+    border-color: var(--primary-color);
+    background-color: #FFF5F5;
+}
+
+.file-upload-area p {
+    color: #887B72;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+.file-icon {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+input[type="file"] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+#file-name-display {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: var(--primary-color);
+    font-weight: bold;
+    word-break: break-all;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    box-shadow: 0 4px 15px rgba(214, 76, 76, 0.3);
+}
+
+.submit-btn:hover {
+    background-color: #C03535;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(214, 76, 76, 0.4);
+}
+
+.submit-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.loader {
+    display: none;
+    margin: 20px auto;
+    width: 24px;
+    height: 24px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.status-message {
+    margin-top: 15px;
+    font-size: 0.95rem;
+    min-height: 20px;
+}
+
+.success { color: #2E8B57; }
+.error { color: #D64C4C; }
+
+/* Responsive */
+@media (max-width: 480px) {
+    .container {
+        width: 90%;
+        padding: 2rem;
+    }
+}
